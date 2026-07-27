@@ -153,7 +153,7 @@ Continue: breadth → depth → breadth → depth
 **Weeks 15-16:** Agents deep dive (File 03) ⭐
 **Weeks 17-30:** Continue pattern (Files 02 & 03 + matching `weeks/` guide)
 **Weeks 31-34:** Senior level (evaluation, security, fine-tuning, scale)
-**Weeks 35-36:** Domain specialization — revenue management AI (File 02, Level 6)
+**Weeks 35-36:** Domain specialization — pick YOUR domain (File 02, Level 6)
 
 **Total:** ~36 weeks / 8-10 months to a domain-specialized senior AI engineer
 

@@ -94,7 +94,7 @@ MANUAL_EXAMPLES = [
     {
         "instruction": "What is the difference between deferred revenue and recognized revenue?",
         "input": "",
-        "output": "Deferred revenue is cash received for services not yet delivered — it's a liability on the balance sheet. Recognized revenue is earned revenue that has been matched to delivered services — it flows to the income statement. your product tracks both and automates the transition from deferred to recognized based on delivery milestones."
+        "output": "Deferred revenue is cash received for services not yet delivered — it's a liability on the balance sheet. Recognized revenue is earned revenue that has been matched to delivered services — it flows to the income statement. Accounting systems track both and automate the transition from deferred to recognized based on delivery milestones."
     },
     # Add 18+ more high-quality domain-specific examples here
     # The more specific to your terminology, the better the fine-tune
