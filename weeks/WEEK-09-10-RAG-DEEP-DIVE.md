@@ -31,13 +31,13 @@
 ```json
 [
   {
-    "question": "What is the refund policy for cancelled bookings?",
+    "question": "What is the refund policy for cancelled orders?",
     "expected_keywords": ["48 hours", "full refund"],
     "expected_source": "policies.md"
   },
   {
-    "question": "How is RevPAR calculated?",
-    "expected_keywords": ["revenue", "available rooms"],
+    "question": "How is conversion rate calculated?",
+    "expected_keywords": ["orders", "visitors"],
     "expected_source": "metrics-guide.md"
   }
 ]

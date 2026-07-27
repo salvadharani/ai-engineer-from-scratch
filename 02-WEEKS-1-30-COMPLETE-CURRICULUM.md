@@ -242,7 +242,7 @@ Output:
   - Performance comparison dashboard
 
 - [ ] **Project 3.4: Structured Outputs — Native APIs + Pydantic**
-  - Define Pydantic models for your LLM responses (e.g., `RevenueReport`, `BookingIntent`)
+  - Define Pydantic models for your LLM responses (e.g., `SalesReport`, `SupportTicketIntent`)
   - Use the providers' NATIVE structured outputs first: Anthropic `client.messages.parse()` with a Pydantic model (schema-guaranteed via `output_config.format`), OpenAI structured outputs — no retry loops needed
   - Then compare with Instructor (the library approach that predates native support) — still useful for providers without native structured outputs
   - Build a validated extraction pipeline: raw text → typed Python object
@@ -435,12 +435,12 @@ Key concepts:
 - [ ] **Day 14:** Production agent with monitoring + MCP architecture
 - [ ] **Day 14 (REQUIRED, see weeks/ guide Project 13.5):** Rebuild the data analyst agent with native tool use (JSON tool schemas + `tool_use`/`tool_result` blocks, no regex parsing) — this is how production agents are built. Then study the Claude Agent SDK / OpenAI Agents SDK docs and map each SDK feature to the loop piece it replaces; the hand-rolled `[TOOL: x]` pattern from Days 1-13 is a learning exercise only, never ship it
 
-**MCP Mini-Project: Revenue Data MCP Server**
-Build an MCP server that exposes revenue management tools:
-- `get_occupancy(date_range)` — query occupancy data
-- `get_adr(segment, date)` — average daily rate lookup
+**MCP Mini-Project: Sales Data MCP Server**
+Build an MCP server that exposes business-analytics tools:
+- `get_daily_sales(date_range)` — query sales data
+- `get_avg_order_value(category, date)` — average order value lookup
 - `compare_periods(period_a, period_b)` — period-over-period comparison
-- Connect Claude Desktop to it and query revenue data in natural language
+- Connect Claude Desktop to it and query your sales data in natural language
 
 **Real-World Challenge:**
 Build a "Data Analyst Agent":
@@ -467,11 +467,11 @@ Build a "Data Analyst Agent":
 - [ ] Study: [Claude vision / multimodal guide](https://platform.claude.com/docs/en/build-with-claude/vision) (1 hour)
 - [ ] Read: [OpenAI vision API](https://platform.openai.com/docs/guides/vision) (1 hour)
 
-**Why Local LLMs Matter for Revenue Management:**
-Revenue data (ADR, occupancy, booking pace, guest PII) is sensitive. You may not be able to send it to OpenAI/Anthropic. Ollama lets you run current open models (Llama 4, Qwen 3, Gemma 3, Mistral) entirely on your laptop — same API interface, zero data leaving your machine.
+**Why Local LLMs Matter:**
+Real business data (sales figures, customer PII, medical or financial records) is often sensitive. You may not be able to send it to OpenAI/Anthropic. Ollama lets you run current open models (Llama 4, Qwen 3, Gemma 3, Mistral) entirely on your laptop — same API interface, zero data leaving your machine.
 
 **Why Multimodal Matters:**
-Revenue managers work with charts, dashboards, scanned reports, and PDF extracts. Multimodal lets your AI *see* a RevPAR chart and explain it, or extract data from a scanned rate sheet.
+Analysts in every field work with charts, dashboards, scanned reports, and PDF extracts. Multimodal lets your AI *see* a sales chart and explain it, or extract data from a scanned invoice.
 
 **Build Complex System (28-35 hours):**
 - [ ] **Project:** Content Creation Pipeline
@@ -489,11 +489,11 @@ Revenue managers work with charts, dashboards, scanned reports, and PDF extracts
   - **Success:** Your Week 9-10 RAG system works with zero API calls
 
 - [ ] **Project: Multimodal Document Analyzer**
-  - Input: Image of a revenue dashboard / rate sheet / chart screenshot
+  - Input: Image of a sales dashboard / invoice / chart screenshot
   - Extract: key metrics, dates, values into structured Pydantic model
   - Compare: GPT-4o vision vs Claude vision vs local (a Qwen-VL-class model via Ollama)
   - Build a pipeline: screenshot → extracted data → natural language summary
-  - **Revenue Management use case:** Paste a competitor's rate screenshot → get structured comparison
+  - **Example use case:** Paste a competitor's pricing page screenshot → get structured comparison
 
 **Level 2 Capstone:**
 Build a complete system that combines RAG + Agents:
@@ -667,7 +667,7 @@ Take any previous project and make it production-grade:
 Anthropic's prompt caching lets you cache your prompt prefix across requests. Cache reads bill at ~0.1× the input price (roughly 90% off the cached portion); writes cost a one-time ~1.25× premium — so the cache pays for itself from the second request. ⚠️ Two gotchas: (1) the minimum cacheable prefix is **model-dependent** — 4,096 tokens on Opus 4.x and Haiku 4.5, 2,048 on Fable 5 / Sonnet 4.6, 1,024 on Sonnet 4.5 — shorter prompts silently don't cache at all (no error, just zero savings); (2) caching is an exact prefix match, so a timestamp or UUID interpolated into your system prompt invalidates everything after it. Works best for: long system prompts, document Q&A (cache the document), few-shot examples.
 
 **Batch API — 50% Cost Reduction for Non-Real-Time Work:**
-Both OpenAI and Anthropic offer Batch APIs at ~50% discount. You submit a JSONL file of requests, get results back within 24 hours. Perfect for: nightly revenue reports, bulk data extraction, offline analysis, evaluation runs. Not suitable for real-time user-facing calls.
+Both OpenAI and Anthropic offer Batch APIs at ~50% discount. You submit a JSONL file of requests, get results back within 24 hours. Perfect for: nightly business reports, bulk data extraction, offline analysis, evaluation runs. Not suitable for real-time user-facing calls.
 
 **Optimization Projects (22-27 hours):**
 - [ ] **Project: Prompt Caching Implementation**
@@ -682,7 +682,7 @@ Both OpenAI and Anthropic offer Batch APIs at ~50% discount. You submit a JSONL 
   - Implement Anthropic/OpenAI Batch API for these
   - Build JSONL request builder + result parser
   - Schedule as nightly job (cron)
-  - **Revenue management example:** Nightly analysis of all bookings made that day
+  - **Example:** Nightly analysis of all orders placed that day
 
 - [ ] Implement cascade architecture (expensive model only when needed)
 - [ ] Build semantic cache (don't re-call LLM for semantically similar queries)
@@ -696,7 +696,7 @@ Both OpenAI and Anthropic offer Batch APIs at ~50% discount. You submit a JSONL 
 
 #### Week 27-30: Technical Capstone (Levels 1-4 Proof of Competence)
 
-> **How this relates to the Week 36 capstone:** This capstone proves your *engineering* skills — you can build, deploy, and operate a production AI system. The Week 36 capstone proves your *domain + product* skills — you can build something that solves a real revenue management problem and someone would pay for. You need both. Build this one first, then Week 36 applies those skills to your actual domain.
+> **How this relates to the Week 36 capstone:** This capstone proves your *engineering* skills — you can build, deploy, and operate a production AI system. The Week 36 capstone proves your *domain + product* skills — you can build something that solves a real problem in your chosen domain and someone would pay for. You need both. Build this one first, then Week 36 applies those skills to your actual domain.
 
 **Build a Complete Production System:**
 
@@ -756,10 +756,10 @@ Choose complexity level:
 - [ ] Can you scale a service from 10 to 10,000 users using Redis + Celery + K8s?
 - [ ] Can you answer every senior AI engineer interview question in the Level 5 table?
 
-### After Level 6 (Week 36) — Revenue Management AI:
-- [ ] Have you built at least one tool that a revenue manager uses in their actual workflow?
-- [ ] Can your Natural Language Dashboard answer 10 standard RM questions correctly?
-- [ ] Is your nightly revenue digest running automatically (not manually triggered)?
+### After Level 6 (Week 36) — Domain Specialization:
+- [ ] Have you built at least one tool that someone in your domain uses in their actual workflow?
+- [ ] Can your Natural Language Dashboard answer 10 standard questions about your domain's data correctly?
+- [ ] Is your nightly digest running automatically (not manually triggered)?
 - [ ] Have you demoed your rate recommendation agent to a colleague and incorporated their feedback?
 - [ ] Do you have a 3-minute demo video of your RM tool that you could show to a potential client?
 - [ ] Can you articulate the cost to run your tools per property per month?
@@ -824,9 +824,9 @@ Choose complexity level:
 | Course | Study During | Why |
 |---|---|---|
 | [Working with the OpenAI API](https://www.datacamp.com/courses/working-with-the-openai-api) | Week 25 | Batch API, fine-tuning API, advanced features |
-| [Introduction to Data Pipelines with pandas](https://www.datacamp.com/courses/data-manipulation-with-pandas) | Week 35 | Clean revenue data before feeding to LLMs |
-| [SQL Fundamentals](https://www.datacamp.com/tracks/sql-fundamentals) | Week 35 | Essential for SQL agent projects in RM track |
-| [Intermediate SQL](https://www.datacamp.com/courses/intermediate-sql) | Week 35 | Joins, aggregations — needed for revenue queries |
+| [Introduction to Data Pipelines with pandas](https://www.datacamp.com/courses/data-manipulation-with-pandas) | Week 35 | Clean real-world data before feeding to LLMs |
+| [SQL Fundamentals](https://www.datacamp.com/tracks/sql-fundamentals) | Week 35 | Essential for the SQL agent projects |
+| [Intermediate SQL](https://www.datacamp.com/courses/intermediate-sql) | Week 35 | Joins, aggregations — needed for analytics queries |
 
 **DataCamp Usage Tips:**
 - Use **workspace** (DataCamp's built-in notebooks) to code along — no setup needed
@@ -859,11 +859,11 @@ Choose complexity level:
 - [ ] Ollama (local LLMs for sensitive/private data)
 - [ ] asyncio + httpx (async LLM calls)
 
-**Revenue Management Specific:**
+**Domain-Specialization Toolkit:**
 - [ ] SQL agent patterns (natural language → SQL → results)
 - [ ] Batch API (nightly report generation at 50% cost)
 - [ ] Prompt caching (long system prompts, cached documents)
-- [ ] Multimodal / vision (parse charts and scanned rate sheets)
+- [ ] Multimodal / vision (parse charts and scanned documents)
 
 ---
 
@@ -1136,107 +1136,107 @@ If you complete this, you're in the top 10% already.
 
 ## LEVEL 6: DOMAIN SPECIALIZATION — Pick YOUR Domain (Weeks 35-36)
 
-> These 2 weeks transform you from a generalist AI engineer into someone who builds *domain-specific, revenue-generating tools*. Pick ONE domain you know or care about — finance, healthcare, e-commerce, legal, logistics, education — and rebuild the projects below for it. Domain + AI skills is what makes you stand out from every other bootcamp graduate.
+> These 2 weeks transform you from a generalist AI engineer into someone who builds *domain-specific tools people actually pay for*. Pick ONE domain you know or care about — e-commerce, finance, healthcare, legal, logistics, education, agriculture, fitness, anything — and build the projects below for it. Domain + AI skills is what makes you stand out from every other bootcamp graduate.
 >
-> **The projects below use hotel/hospitality revenue management as a fully worked example.** Translate each one to your domain: "rate recommendation agent" → "loan pre-screening agent" (finance) or "inventory reorder agent" (e-commerce). The architecture is identical; only the data and vocabulary change.
+> **The projects below use e-commerce (an online store) as the worked example** because everyone understands orders, products, and customers. Translate each one to your domain: "reorder recommendation agent" → "loan pre-screening agent" (finance) or "patient triage assistant" (healthcare). The architecture is identical; only the data and vocabulary change.
 
 ---
 
-### Week 35: Revenue Intelligence Tools
+### Week 35: Domain Intelligence Tools
 
-**Why this matters:** The gap between "can build AI apps" and "can build AI tools people pay for" is domain knowledge applied to real workflows. Revenue managers spend hours on manual reporting, rate analysis, and competitor monitoring. You can automate all of it.
+**Why this matters:** The gap between "can build AI apps" and "can build AI tools people pay for" is domain knowledge applied to real workflows. In every field, someone spends hours on manual reporting, analysis, and monitoring. You can automate it.
 
 **Study Materials (3-4 hours):**
-- [ ] Review: Key RM metrics — RevPAR, ADR, OCC, TRevPAR, GOPPAR, pickup, pace, ALOS
-- [ ] Study: How a PMS (Property Management System) exposes data (CSV exports, APIs, webhooks)
-- [ ] Read: What revenue managers actually do daily — gap between current tools and AI potential
+- [ ] Pick your domain and list its 5-8 key metrics (e-commerce example: revenue/day, average order value, conversion rate, cart abandonment, repeat-purchase rate, inventory turnover)
+- [ ] Study: how systems in your domain expose data (CSV exports, APIs, webhooks) — find or generate a realistic sample dataset (Kaggle has datasets for almost every domain)
+- [ ] Read: what practitioners in your domain actually do daily — where the manual, repetitive work is
 
-**Revenue Management AI Projects (25-30 hours):**
+**Domain AI Projects (25-30 hours):**
 
-- [ ] **Project 35.1: Natural Language Revenue Dashboard**
-  - Connect to your revenue data (CSV/SQL/API)
-  - Build a SQL agent that answers questions like:
-    - "What's our RevPAR compared to last week?"
-    - "Which room types are underperforming this month?"
-    - "Show me the booking pace for next 30 days vs same time last year"
+- [ ] **Project 35.1: Natural Language Analytics Dashboard**
+  - Connect to your domain data (CSV/SQL/API)
+  - Build a SQL agent that answers questions like (e-commerce example):
+    - "How do this week's sales compare to last week?"
+    - "Which product categories are underperforming this month?"
+    - "Show me the order trend for the last 30 days vs same period last year"
   - Output: Text answer + auto-generated chart
-  - Deploy as internal Streamlit app
-  - **Stack:** LangChain SQL agent + Pydantic output models + Langfuse tracing + Plotly charts
+  - Deploy as a Streamlit app
+  - **Stack:** SQL agent + Pydantic output models + Langfuse tracing + Plotly charts
 
-- [ ] **Project 35.2: Automated Revenue Digest**
-  - Every morning: pull previous day's data, generate a 1-page revenue summary
-  - Include: occupancy, ADR, RevPAR, pickup vs forecast, top/bottom segments
+- [ ] **Project 35.2: Automated Daily Digest**
+  - Every morning: pull previous day's data, generate a 1-page summary
+  - Include your domain's key metrics vs forecast, top/bottom segments (e-commerce: sales, AOV, best/worst products, unusual spikes)
   - Format: Email-ready HTML with key highlights in plain English
   - Use Anthropic Batch API for cost-efficient nightly generation
   - Schedule with cron
   - **Stack:** Batch API + Pydantic data models + Jinja2 HTML templates + SMTP
 
-- [ ] **Project 35.3: Rate Recommendation Agent**
-  - Input: Current occupancy pace, competitor rates (scraped or manual input), historical data
-  - Output: Recommended rate per room type per date, with reasoning
-  - Agent uses tools: `get_current_pace()`, `get_competitor_rates()`, `get_historical_performance()`
+- [ ] **Project 35.3: Recommendation Agent**
+  - Input: current state + external signals + historical data (e-commerce: stock levels, competitor prices, sales velocity)
+  - Output: a concrete recommendation with reasoning (e-commerce: what to reorder, what to discount, and why)
+  - Agent uses tools: `get_current_state()`, `get_external_signals()`, `get_historical_performance()`
   - Explain every recommendation in plain English
   - **Stack:** Claude tool use + MCP server for data access + structured Pydantic output
 
-- [ ] **Project 35.4: Competitor Rate Monitor**
-  - Scrape or input competitor rates daily
-  - Detect significant rate changes and alert via Slack/email
-  - Build rate gap analysis: "Competitor A is 15% below us on weekends"
+- [ ] **Project 35.4: Competitor / External Monitor**
+  - Scrape or input external data daily (e-commerce: competitor prices; legal: new regulations; healthcare: guideline updates)
+  - Detect significant changes and alert via Slack/email
+  - Build gap analysis: "Competitor A is 15% below us on weekends"
   - Store history, track trends
   - **Stack:** Python scraping / manual import + SQLite + LLM for narrative + alerting
 
 **Success Criteria:**
-- Revenue Digest running nightly, readable by a non-technical revenue manager
-- SQL agent correctly answers 10 standard RM questions on your data
-- Rate recommendation has reasoning that a revenue manager would agree with
-- At least 1 tool used by a colleague (real feedback)
+- Daily Digest running nightly, readable by a non-technical person in your domain
+- SQL agent correctly answers 10 standard questions on your data
+- Recommendations come with reasoning a domain practitioner would agree with
+- At least 1 tool used by a real person (friend, family business, community — real feedback)
 
 ---
 
-### Week 36: Productionizing Revenue Tools
+### Week 36: Productionizing Your Domain Tools
 
 **Goal:** Take your Week 35 tools from scripts to shareable, maintainable products.
 
 **Study Materials (2-3 hours):**
 - [ ] Read: [Streamlit sharing / deployment](https://docs.streamlit.io/deploy/streamlit-community-cloud) (1 hour)
-- [ ] Study: Multi-tenancy basics — how to support multiple properties/users (1 hour)
-- [ ] Read: Data security for hospitality — PCI, GDPR basics relevant to PMS data (1 hour)
+- [ ] Study: Multi-tenancy basics — how to support multiple accounts/users (1 hour)
+- [ ] Read: Data security basics for your domain (GDPR; plus PCI for payments, HIPAA for health data)
 
 **Projects (25-30 hours):**
 
-- [ ] **Project 36.1: Revenue AI Dashboard — Production Version**
-  - Authentication (login per property)
-  - Multiple properties / data sources
+- [ ] **Project 36.1: Analytics Dashboard — Production Version**
+  - Authentication (login per account)
+  - Multiple accounts / data sources
   - Persistent query history with Langfuse traces
   - Export to PDF/CSV
   - Mobile-responsive UI
   - Error handling for bad queries
 
 - [ ] **Project 36.2: Forecasting Assistant**
-  - Input: Historical occupancy + booking pace data
-  - Use LLM to explain forecast drivers in plain language: "Weekend dip is due to low corporate demand"
+  - Input: your domain's historical time-series data (e-commerce: daily sales + traffic)
+  - Use LLM to explain forecast drivers in plain language: "The weekend dip is driven by lower ad traffic"
   - Combine: statistical forecast (simple rolling average or Prophet) + LLM narrative layer
   - Output: Next 30-day forecast with confidence range + written explanation
-  - **Why:** Revenue managers trust forecasts they can understand — LLM adds the "why"
+  - **Why:** People trust forecasts they can understand — the LLM adds the "why"
 
-- [ ] **Project 36.3: MCP Server for Revenue Data (from Week 13-14 revisited)**
-  - Productionize your revenue MCP server
+- [ ] **Project 36.3: MCP Server for Your Domain Data (from Week 13-14 revisited)**
+  - Productionize your domain MCP server
   - Add authentication, rate limiting, proper error handling
-  - Connect it to Claude Desktop — demonstrate querying your live revenue data in natural language
-  - Document as a reusable component for any PMS integration
+  - Connect it to Claude Desktop — demonstrate querying your live data in natural language
+  - Document as a reusable component for any data-source integration
 
-- [ ] **Capstone: Pitch Deck for Your Revenue AI Tool**
-  - 1-page problem statement (what revenue managers waste time on)
+- [ ] **Capstone: Pitch Deck for Your Domain AI Tool**
+  - 1-page problem statement (what practitioners in your domain waste time on)
   - Demo video: 3 minutes showing your tool solving a real problem
-  - Cost analysis: what it costs to run per property per month
+  - Cost analysis: what it costs to run per account per month
   - Monetization idea: SaaS pricing, consulting, internal tool
 
 **Level 6 Complete — You can now:**
-- Build domain-specific AI tools for revenue management
-- Connect AI to real PMS/RMS data via MCP or direct API
-- Generate automated revenue reports that replace hours of manual work
-- Pitch and demonstrate AI tools to hospitality stakeholders
-- Start building a revenue-generating AI product
+- Build domain-specific AI tools for a field you understand
+- Connect AI to real business data via MCP or direct API
+- Generate automated reports that replace hours of manual work
+- Pitch and demonstrate AI tools to non-technical stakeholders
+- Start building an AI product people would pay for
 
 ---
 
@@ -1257,62 +1257,62 @@ After Weeks 31-34, you can answer every senior interview question:
 
 ---
 
-## After Week 36 — What Next? Your Revenue Path
+## After Week 36 — What Next? Three Paths
 
-> You've completed the curriculum. You have 6 deployed projects, domain expertise, and a pitch deck. Here's the concrete path forward depending on your goal.
+> You've completed the curriculum. You have 6 deployed projects, a domain specialty, and a pitch deck. Here's the concrete path forward depending on your goal.
 
 ---
 
-### Path A: Build a Revenue Management AI Product (SaaS / Internal Tool)
+### Path A: Build an AI Product (SaaS / Internal Tool)
 
-This is the highest-leverage path given your domain knowledge.
+Highest leverage if your Week 35-36 tools solved a real problem.
 
 **Month 1 after curriculum:**
-- [ ] Pick your single strongest Week 35-36 project (the one that got the best colleague reaction)
-- [ ] Talk to 5 revenue managers outside your company — ask: "Would you pay $X/month for this?"
+- [ ] Pick your single strongest Week 35-36 project (the one that got the best user reaction)
+- [ ] Talk to 5 practitioners in your domain — ask: "Would you pay $X/month for this?"
 - [ ] Define the smallest version that solves one painful problem completely (your v1 scope)
 - [ ] Set up a landing page (Carrd or Framer, 2 hours) — even before the product is ready
 
 **Month 2-3:**
 - [ ] Build v1 with 2-3 paying beta users (charge something, even $50/month — commitment signal)
-- [ ] Add multi-tenancy (each property sees only their data)
+- [ ] Add multi-tenancy (each account sees only their data)
 - [ ] Add auth, onboarding, basic billing (Stripe)
 - [ ] Collect feedback weekly, ship improvements weekly
 
 **Pricing starting point:**
-- Internal tool (your company only): free to build, prove value, use as portfolio
-- Small hotel / independent property: $99-199/month
-- Hotel group (multi-property): $500-1500/month
-- White-label for a RMS vendor: negotiate
+- Internal tool (one company): free to build, prove value, use as portfolio
+- Small business: $49-199/month
+- Mid-size / multi-account: $500-1500/month
+- White-label for an established vendor in your domain: negotiate
 
 ---
 
-### Path B: Freelance / Consulting (Fastest Revenue)
+### Path B: Freelance / Consulting (Fastest Income)
 
 If you want income before a product is fully built:
 
 **What to offer:**
-- "I build custom AI tools for revenue management teams" — automation, reporting, natural language dashboards
-- Target: independent hotels, small hotel groups, RMS/PMS vendors who need AI features
-- Rate: $100-150/hr or $5K-15K per project (you have both domain + technical skills — rare combination)
+- "I build custom AI tools for [your domain] teams" — automation, reporting, natural language dashboards
+- Target: small businesses in your domain, and software vendors serving it who need AI features
+- Rate: $75-150/hr or $5K-15K per project (domain + technical skills is a rare combination)
 
 **How to get first client:**
 - [ ] Post your Week 36 demo video on LinkedIn with a clear "this is what I built and what problem it solves"
-- [ ] Message 10 revenue managers in your network directly — offer a free 30-min demo
-- [ ] Write one technical blog post per month (e.g., "How I automated our nightly revenue digest with Claude API") — inbound leads
-- [ ] List on Toptal, Upwork, or hospitality tech communities (HSMAI, RevPAR Guru forums)
+- [ ] Message 10 people in your domain network directly — offer a free 30-min demo
+- [ ] Write one technical blog post per month (e.g., "How I automated a daily analytics digest with the Claude API") — inbound leads
+- [ ] List on Toptal, Upwork, and your domain's professional communities
 
 ---
 
 ### Path C: AI Engineer Role (Job Search)
 
-If you want a full-time AI engineer position:
+If you want a full-time AI engineer position (see also [JOB-READY-GUIDE.md](JOB-READY-GUIDE.md)):
 
 **Your portfolio after Week 36:**
 | Project | What it proves |
 |---|---|
 | Week 27-30 capstone | Production engineering — RAG, agents, MLOps, monitoring |
-| Week 35-36 RM tools | Domain expertise + product thinking |
+| Week 35-36 domain tools | Domain expertise + product thinking |
 | Week 31 RAGAS eval | You measure quality, not guess |
 | Week 32 security | You think about production safety |
 | Week 33 fine-tuning | You know more than just prompting |
@@ -1324,12 +1324,12 @@ If you want a full-time AI engineer position:
 - AI Product Engineer (if you lean toward the product side)
 
 **Where to apply:**
-- Hospitality tech companies (Opera, Duetto, IDeaS, Atomize, RateGain) — your domain knowledge is a massive differentiator
-- Travel & booking platforms (Booking.com, Expedia, Airbnb) — revenue optimization is core
+- Software companies serving YOUR domain — your specialization is a massive differentiator there
+- Product companies with AI features (most of them, now)
 - General AI companies — your portfolio stands on its own
 
 **LinkedIn profile update after Week 36:**
-- Headline: "AI Engineer | Revenue Management Automation | LLMs, RAG, Agents"
+- Headline: "AI Engineer | [Your Domain] Automation | LLMs, RAG, Agents"
 - Feature your 3 best projects with demo links
 - Write 2-3 posts showing your work — recruiters search LinkedIn
 
@@ -1362,7 +1362,7 @@ The field moves fast. Here's a minimal routine to stay sharp:
 | 3 — Advanced | 17-24 | MLOps, deployment, monitoring, Langfuse tracing |
 | 4 — Expert | 25-30 | Cost optimization, batch API, capstone project |
 | 5 — Senior | 31-34 | Eval, security, fine-tuning, scale |
-| 6 — Domain | 35-36 | Revenue management AI tools, pitch deck, real users |
+| 6 — Domain | 35-36 | Domain-specific AI tools, pitch deck, real users |
 | After | Ongoing | Product / freelance / job search with a complete portfolio |
 
-**Total: ~36 weeks. ~450-550 hours. One domain-specific AI engineer who can build revenue-generating tools.**
+**Total: ~36 weeks. ~450-550 hours. One production-grade AI engineer with a domain specialty and tools people pay for.**
