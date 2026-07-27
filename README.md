@@ -25,26 +25,44 @@ No fluff, no endless theory. You build something every single week — ~70% codi
 | **5. Senior skills** | 31–34 | Evals in CI, security (prompt injection, PII), LoRA fine-tuning, scaling with Redis/Celery/K8s |
 | **6. Specialization + Job prep** | 35–36 | Deep-dive one domain, portfolio polish, interviews. [Job-ready guide](JOB-READY-GUIDE.md) |
 
-## How to start
+## ⚡ Your first 30 minutes (do this NOW)
+
+Momentum beats planning. Before reading anything else, make an AI respond to your code:
+
+```bash
+# 1. Get the course (click "Use this template" on GitHub first → your own copy)
+git clone https://github.com/<your-username>/ai-engineer-from-scratch.git
+cd ai-engineer-from-scratch/projects
+
+# 2. Set up (5 min)
+python3 -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env   # paste your key from console.anthropic.com into .env
+
+# 3. Talk to Claude from YOUR code (the magic moment)
+python3 -c "
+from config import claude_chat
+answer, tokens = claude_chat('I just made my first API call. Hype me up in 2 sentences.')
+print(answer)"
+```
+
+That's it — you're officially building with AI. 🚀 Unlock your first badge in [PROGRESS-TRACKER.md](PROGRESS-TRACKER.md).
+
+## How to continue
 
 1. **New to Python?** → [WEEK-00-PYTHON-FOUNDATIONS.md](WEEK-00-PYTHON-FOUNDATIONS.md) (2–4 weeks, then come back)
 2. **Know Python basics?** → [00-START-HERE-FIRST.md](00-START-HERE-FIRST.md) (10 min read, then code)
-3. Follow one week at a time. The detailed build guides live in [`weeks/`](weeks/), shared code setup in [`projects/`](projects/).
-
-```bash
-git clone <this-repo>
-cd ai-engineer-from-scratch/projects
-python3 -m venv venv && source venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env   # add your key from console.anthropic.com
-```
+3. **Track everything in [PROGRESS-TRACKER.md](PROGRESS-TRACKER.md)** — check boxes, log your streak, unlock badges. This is what keeps you going at week 6 when motivation dips.
+4. Follow one week at a time. The detailed build guides live in [`weeks/`](weeks/), shared code setup in [`projects/`](projects/).
 
 ## Rules that make this work
 
 1. **Build every week.** Reading without building is procrastination with extra steps.
 2. **Push everything to GitHub.** Your portfolio IS your resume.
-3. **Don't skip evals and security (weeks 31–32).** That's what separates a demo-builder from an engineer someone will hire.
-4. **Breadth then depth:** learn 3–4 topics, deep-dive 1, repeat (explained in [03-DEEP-DIVE-COMPLETE-GUIDE.md](03-DEEP-DIVE-COMPLETE-GUIDE.md)).
+3. **Check the box, log the streak.** [PROGRESS-TRACKER.md](PROGRESS-TRACKER.md) after every session — the chain of checked boxes is what gets you through the boring middle weeks.
+4. **Post your milestone badges publicly.** Public accountability roughly doubles completion rates — and those posts become your job-search presence for free.
+5. **Don't skip evals and security (weeks 31–32).** That's what separates a demo-builder from an engineer someone will hire.
+6. **Breadth then depth:** learn 3–4 topics, deep-dive 1, repeat (explained in [03-DEEP-DIVE-COMPLETE-GUIDE.md](03-DEEP-DIVE-COMPLETE-GUIDE.md)).
 
 ## FAQ
 
