@@ -5,6 +5,8 @@
 
 The rest of this course assumes working Python. Not expert Python — *working* Python. This module gets you there the same way the rest of the course works: by building.
 
+**Never coded at all?** Perfect — that's exactly who this page is for. Every programmer alive started exactly where you are. And whenever a word confuses you (terminal? pip? venv?), it's explained in plain English in the [Glossary](GLOSSARY.md).
+
 ---
 
 ## Setup (Day 1, 1 hour)

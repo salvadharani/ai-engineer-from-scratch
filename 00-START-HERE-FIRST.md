@@ -1,18 +1,42 @@
-# START HERE - Complete AI Learning Path
+# START HERE — Complete AI Learning Path
 
-> **New here? Read this file from top to bottom (10 minutes). Then follow the instructions.**
-
-> **⚠️ Can't yet write Python comfortably (functions, dicts, loops, try/except)?**
-> Do [WEEK-00-PYTHON-FOUNDATIONS.md](WEEK-00-PYTHON-FOUNDATIONS.md) first (2–4 weeks), then come back here.
+> **New here? Read this file top to bottom (10 minutes). It assumes you know NOTHING. Then follow the instructions at the end.**
 
 ---
+
+## What is what (read this even if you skip everything else)
+
+- **AI** = software that does tasks that normally need human thinking.
+- **LLM** = the kind of AI this course is about — models like ChatGPT, Claude, and Gemini that read and write text.
+- **AI Engineer** = the job you're training for: someone who **builds apps on top of LLMs**. You don't build the model itself — you use it, like a web developer uses a database they didn't build.
+- Every other term you'll ever hit in this course — RAG, agents, Docker, evals, all of it — is explained in one page: **[GLOSSARY.md](GLOSSARY.md)**. Keep it open in a tab. Confused by a word = look it up = keep moving.
+
+**The whole course in one line:**
+
+> Learn Python → talk to an LLM from your code → build AI apps → put them online → get hired.
+
+## What you need
+
+- A normal laptop (no GPU, no special hardware)
+- 10–15 hours per week for 8–10 months
+- Roughly $30–80 total for API credits (everything else is free)
+- **Not needed:** math, a CS degree, prior AI knowledge
 
 ## What This Is
 
 A complete, production-ready AI engineering curriculum:
-- **Beginner to Production-Ready Engineer**
-- **6-9 months** (full-time equivalent)
+- **Absolute beginner → production-ready engineer**
+- **8–10 months** (6 if full-time)
 - **All content in 4 numbered files + detailed weekly guides** (super simple)
+
+---
+
+## ⚠️ First checkpoint: can you write Python?
+
+Be honest — can you write a Python function using a loop, a dictionary, and try/except **without looking anything up**?
+
+- **No / What's Python?** → Do [WEEK-00-PYTHON-FOUNDATIONS.md](WEEK-00-PYTHON-FOUNDATIONS.md) first (2–4 weeks). It's designed for people who have never coded. Then come back here.
+- **Yes** → Continue below.
 
 ---
 
@@ -38,6 +62,8 @@ A complete, production-ready AI engineering curriculum:
 **When:** Anytime you're lost or need quick reference
 **Time:** 2 minutes
 
+**Plus, always open in a tab:** [GLOSSARY.md](GLOSSARY.md) — every term in plain English.
+
 ---
 
 ## Your Action Plan RIGHT NOW
@@ -45,7 +71,7 @@ A complete, production-ready AI engineering curriculum:
 ### If you just arrived:
 ```
 1. [✓] You're reading this file (good!)
-2. [ ] Close this file
+2. [ ] Honest Python check above — Week 0 first if needed
 3. [ ] Open: 01-WEEK-1-YOUR-FIRST-WEEK.md
 4. [ ] Read Day 1 section (5 minutes)
 5. [ ] Code for 2 hours
@@ -96,6 +122,8 @@ Continue: breadth → depth → breadth → depth
 
 **Pattern:** Learn 3-4 topics (breadth) → Master 1 topic deeply (depth) → Repeat
 
+*(RAG = making the AI answer from your documents. Agents = making the AI do things, not just chat. Full explanations: [GLOSSARY.md](GLOSSARY.md).)*
+
 ---
 
 ## Success Metrics
@@ -126,7 +154,6 @@ Continue: breadth → depth → breadth → depth
 
 ---
 
-
 ## Essential Resources (Bookmark These)
 
 ### Documentation:
@@ -144,6 +171,8 @@ Continue: breadth → depth → breadth → depth
 ---
 
 ## Quick Start Commands
+
+*(If these mean nothing to you yet — Week 0 teaches all of them. Nothing here is skippable knowledge; it's all taught.)*
 
 ### Setup Environment:
 ```bash
@@ -163,16 +192,20 @@ pip install anthropic httpx python-dotenv tiktoken streamlit
 ### Get API Keys:
 1. [Anthropic](https://console.anthropic.com/) - Free trial
    > **Note:** All projects use this key via `projects/config.py`.
+   > An API key is a secret password that lets your code talk to the AI — details in the [Glossary](GLOSSARY.md).
 
 ---
 
 ## Common Questions
 
 ### "I don't know Python well"
-**Answer:** You only need basics. Learn alongside AI:
+**Answer:** Do [Week 0](WEEK-00-PYTHON-FOUNDATIONS.md). You only need basics, and it teaches them from zero:
 - Variables, functions, loops
 - Lists, dictionaries
 - Try/except, imports
+
+### "I don't understand the words everyone uses"
+**Answer:** Nobody did at the start. [GLOSSARY.md](GLOSSARY.md) has every term in plain English. Look it up, keep building.
 
 ### "API costs too much"
 **Answer:**
@@ -197,6 +230,7 @@ pip install anthropic httpx python-dotenv tiktoken streamlit
 ```
 1. Close this file
 2. Open: 01-WEEK-1-YOUR-FIRST-WEEK.md
+   (Can't write Python yet? WEEK-00-PYTHON-FOUNDATIONS.md instead)
 3. Read Day 1 section (5 minutes)
 4. Code for 2 hours
 5. Celebrate! You've started!

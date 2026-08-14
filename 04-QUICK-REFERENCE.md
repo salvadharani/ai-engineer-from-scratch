@@ -1,6 +1,7 @@
 # Quick Reference - Which File When?
 
 > **Keep this open. Never get lost.**
+> **Confused by a WORD (RAG? Docker? evals?) → [GLOSSARY.md](GLOSSARY.md). Confused about WHICH FILE → this page.**
 
 ---
 
@@ -36,6 +37,7 @@
 ## Detailed Week Guides (weeks/ folder)
 
 Each file has day-by-day structure, working code, and checklists.
+(Unknown terms in this table are normal — each week teaches its own words, and [GLOSSARY.md](GLOSSARY.md) has them all.)
 
 | File | Weeks | Topics |
 |------|-------|--------|
@@ -70,6 +72,13 @@ Each file has day-by-day structure, working code, and checklists.
 2. [ ] Open: 00-START-HERE-FIRST.md
 3. [ ] Read it (10 min)
 4. [ ] Follow instructions there
+```
+
+### "I don't understand a word/term"
+```
+1. [ ] Open: GLOSSARY.md
+2. [ ] Ctrl+F / Cmd+F the word
+3. [ ] Read the one-liner, get back to building
 ```
 
 ### "I finished Week 1"
@@ -139,6 +148,7 @@ Continue: breadth → depth → breadth → depth
 | **02** | WEEKS-1-30-COMPLETE-CURRICULUM.md | Full 30-week plan | Weeks 2-30 |
 | **03** | DEEP-DIVE-COMPLETE-GUIDE.md | Mastery system | Week 11+, every 3-4 topics |
 | **04** | QUICK-REFERENCE.md | Quick lookup | Anytime |
+| — | GLOSSARY.md | Every term in plain English | Anytime a word confuses you |
 | — | weeks/ folder | Detailed code guides | Each week, alongside File 02 |
 
 ---
@@ -156,19 +166,6 @@ Continue: breadth → depth → breadth → depth
 **Weeks 35-36:** Domain specialization — pick YOUR domain (File 02, Level 6)
 
 **Total:** ~36 weeks / 8-10 months to a domain-specialized senior AI engineer
-
----
-
-## What About HTML Files?
-
-**Optional - you can ignore them or delete them**
-
-The HTML files are visual/interactive references:
-- ai-complete-study-guide-beginner-to-pro.html
-- ai-upskilling-plan-2026.html
-- ai-expert-qa-deep-dive.html
-
-All essential content is in the markdown files above.
 
 ---
 
